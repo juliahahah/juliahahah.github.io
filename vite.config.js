@@ -12,6 +12,8 @@ const CSP = [
 ].join('; ');
 
 export default defineConfig({
+  // the main page and the small game it links to
+  build: { target: 'es2022', rollupOptions: { input: ['index.html', 'island2d.html'] } },
   plugins: [
     {
       name: 'inject-csp',

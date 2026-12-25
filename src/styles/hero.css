@@ -190,6 +190,27 @@ a.proof-item:hover { background: rgba(220, 229, 240, 0.35); }
 .proof-eyebrow { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; color: #B5776A; margin-bottom: -4px; }
 .proof-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); line-height: 1.5; }
 
+/* ── WAY INTO THE GAME ── */
+.world {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  color: inherit;
+  text-decoration: none;
+}
+.world img { display: block; width: 100%; height: 100%; aspect-ratio: 2; object-fit: cover; object-position: 60% 50%; }
+.world-text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 28px; }
+.world-title { font-family: var(--font-display); font-size: 28px; line-height: 1.15; color: var(--text); text-wrap: balance; }
+.world-sub { font-size: 16px; line-height: 1.5; color: var(--text2); }
+.world:hover .btn-pill { background: var(--rose); border-color: #C49A92; }
+.world:hover .btn-pill span { transform: translateX(3px); }
+.world:focus-visible { outline: 2px solid #B5776A; outline-offset: 3px; }
+
 /* ── NOW ── */
 .now-card {
   position: relative;
@@ -240,6 +261,9 @@ a.proof-item:hover { background: rgba(220, 229, 240, 0.35); }
   .proof { margin-top: 0; }
   .proof-num { font-size: 32px; }
   .proof-item { padding: 18px; }
+  .world { grid-template-columns: minmax(0, 1fr); }
+  .world-text { padding: 18px; }
+  .world-title { font-size: 25px; }
   .now-card { flex-direction: column; gap: 6px; }
   .tl-more { margin-left: 22px; }
 }
