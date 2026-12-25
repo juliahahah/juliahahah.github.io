@@ -9,7 +9,11 @@ function tabHtml(c) {
   return `<button class="gtab" data-ep="${c.id}">${esc(c.name)}</button>`;
 }
 
+// "Paris · Nice"; empty when the only city is the country itself (Singapore, Macau)
+const cityLine = (c) => (c.cities || []).map((p) => p.name).filter((n) => n !== c.name).join(' · ');
+
 function coverHtml(c) {
+  const cities = cityLine(c);
   return `
       <div class="ep-country" data-country="${c.id}">
         <div class="ep-cover">
@@ -18,19 +22,34 @@ function coverHtml(c) {
           <div class="ep-cover-info">
             <span class="ep-cover-name">${esc(c.label)}</span>
             <span class="ep-cover-date">${esc(c.date)}</span>
-          </div>${c.note ? `
+          </div>${cities ? `
+          <div class="ep-cover-cities">${esc(cities)}</div>` : ''}${c.note ? `
           <div class="ep-cover-note">${esc(c.note)}</div>` : ''}
         </div>
       </div>`;
 }
 
-function gridHtml(c) {
-  const slots = c.photos
+function slotsHtml(c, photos) {
+  return photos
     .map((p) => `<div class="ep-slot"><img width="${p.w}" height="${p.h}" src="${p.src}" alt="${esc(c.name)}" loading="lazy"></div>`)
     .join('\n      ');
+}
+
+// One block per city; photos without a `city` go last. A country with a single
+// city needs no sub-headings.
+function gridHtml(c) {
+  const groups = (c.cities || [])
+    .map((p) => ({ name: p.name, photos: c.photos.filter((x) => x.city === p.name) }))
+    .filter((g) => g.photos.length);
+  const rest = c.photos.filter((x) => !x.city);
+  const body = groups.length
+    ? [...groups, ...(rest.length ? [{ name: `More from ${c.name}`, photos: rest }] : [])]
+      .map((g) => `
+      <h3 class="ep-city" data-city="${esc(g.name)}">${esc(g.name)}</h3>
+      <div class="ep-columns">${slotsHtml(c, g.photos)}</div>`).join('')
+    : `${cityLine(c) ? `<h3 class="ep-city">${esc(cityLine(c))}</h3>` : ''}<div class="ep-columns">${slotsHtml(c, c.photos)}</div>`;
   return `
-    <div class="ep-photo-grid" data-ep="${c.id}">
-      ${slots}
+    <div class="ep-photo-grid" data-ep="${c.id}">${body}
     </div>`;
 }
 
@@ -81,9 +100,13 @@ export async function ensureGlobe() {
     tip: document.getElementById('globeTip'),
     countEl: document.getElementById('globeCount'),
     zoomButtons: panel.querySelectorAll('[data-zoom]'),
-    onSelect: (id) => {
+    onSelect: (id, city) => {
       switchEpTab(id);
-      document.getElementById('epTabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const heading = city && [...document.querySelectorAll(`.ep-photo-grid[data-ep="${id}"] .ep-city`)]
+        .find((h) => h.dataset.city === city);
+      const target = heading || document.getElementById('epTabs');
+      // the album is shown on the next frame, so scroll once it has a position
+      requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' })));
     },
   });
 }

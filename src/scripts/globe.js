@@ -1,8 +1,8 @@
 // Interactive travel globe (orthographic projection drawn on a canvas).
-// Visited countries come straight from travels.json, so adding a country there
-// marks it, pins it and draws a flight trail from home automatically.
+// Everything comes from travels.json. Only the area around each visited city is
+// tinted, never the whole country; every city gets a pin and a flight trail.
 // Loaded on demand from travels.js.
-import { geoOrthographic, geoPath, geoGraticule10, geoContains, geoCentroid, geoDistance, geoInterpolate } from 'd3-geo';
+import { geoOrthographic, geoPath, geoGraticule10, geoCircle, geoContains, geoCentroid, geoDistance, geoInterpolate } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
 import countries from '../data/travels.json';
@@ -14,8 +14,8 @@ const COLORS = {
   land: '#F7F1E9', // warm ivory
   border: '#D3C9BB',
   visited: '#E2C4BA', // muted rose
-  hover: '#D2A99C',
-  selected: '#34312F', // soft charcoal
+  selected: '#D2A99C',
+  outline: '#B5776A', // border of the hovered / selected country
   rim: '#B9B0A2',
   trail: 'rgba(52, 49, 47, 0.5)',
   pin: '#34312F',
@@ -27,9 +27,24 @@ const MIN_ZOOM = 1;
 const MAX_ZOOM = 6;
 const PIN_HEAD = 5; // teardrop pin: head radius, tip sits on the location
 const PIN_LIFT = 11;
+const CITY_RADIUS = 1.8; // degrees of land tinted around a city
+const PIN_MERGE = 7; // px: closer pins of one country are drawn as one
 
 const land = feature(world, world.objects.countries).features;
 const visitedByIso = new Map(countries.map((c) => [c.iso, c]));
+const landByIso = new Map(land.map((f) => [f.id, f]));
+// one entry per visited city; a country without a city list (home) is a single place
+const places = countries.flatMap((c) =>
+  (c.cities || [{ name: c.name, at: c.at }]).map((p) => ({
+    ...p,
+    country: c,
+    area: c.cities && geoCircle().center(p.at).radius(CITY_RADIUS)(),
+  })));
+// one flight trail per area: cities within ~110 km of each other share one
+const trails = places.filter((p, i) => geoDistance(HOME, p.at) > 0.02
+  && !places.slice(0, i).some((q) => q.country === p.country && geoDistance(q.at, p.at) < 0.0175))
+  .map((p) => p.at);
+const cityCount = countries.reduce((n, c) => n + (c.cities ? c.cities.length : 0), 0);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect }) {
@@ -48,12 +63,14 @@ export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect 
   let animation = null;
   const pointers = new Map();
 
-  countEl.textContent = `${countries.length} / ${TOTAL_COUNTRIES} countries visited`;
+  countEl.textContent = `${countries.length} / ${TOTAL_COUNTRIES} countries · ${cityCount} places`;
 
   // ---------- geometry helpers ----------
   const center = () => [-rotation[0], -rotation[1]];
   const onFront = (lonLat) => geoDistance(lonLat, center()) < Math.PI / 2 - 0.02;
-  const anchorOf = (c) => c.at || geoCentroid(land.find((f) => f.id === c.iso));
+  const anchorOf = (c) => (c.cities
+    ? geoCentroid({ type: 'MultiPoint', coordinates: c.cities.map((p) => p.at) })
+    : c.at || geoCentroid(landByIso.get(c.iso)));
   const anchors = new Map(countries.map((c) => [c, anchorOf(c)]));
   let dashOffset = 0;
 
@@ -69,6 +86,20 @@ export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect 
 
   function applyProjection() {
     projection.translate([size / 2, size / 2]).scale((size / 2 - 6) * zoom).rotate(rotation);
+  }
+
+  // Pins facing us, in screen pixels. Neighbouring cities of one country share a
+  // pin until you zoom in far enough to tell them apart.
+  function visiblePins() {
+    const pins = [];
+    for (const place of places) {
+      if (!onFront(place.at)) continue;
+      const [x, y] = projection(place.at);
+      const near = pins.find((q) => q.place.country === place.country && Math.hypot(q.x - x, q.y - y) < PIN_MERGE);
+      if (near) near.names.push(place.name);
+      else pins.push({ place, x, y, names: [place.name] });
+    }
+    return pins;
   }
 
   // ---------- drawing ----------
@@ -91,46 +122,58 @@ export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect 
     ctx.lineWidth = 0.6;
     ctx.stroke();
 
-    for (const f of land) {
-      const c = visitedByIso.get(f.id);
-      let color = COLORS.land;
-      if (c) color = c.iso === selectedIso ? COLORS.selected : hovered === c ? COLORS.hover : COLORS.visited;
-      fill(f, color);
+    for (const f of land) fill(f, COLORS.land);
+    // tint around each city, clipped to its own country
+    for (const c of countries) {
+      const f = landByIso.get(c.iso);
+      if (!f) continue; // too small for this map: the pin is enough
+      const color = c.iso === selectedIso ? COLORS.selected : COLORS.visited;
+      if (!c.cities) { fill(f, color); continue; }
+      ctx.save();
+      ctx.beginPath();
+      path(f);
+      ctx.clip();
+      for (const p of places) if (p.country === c) fill(p.area, color);
+      ctx.restore();
     }
     ctx.beginPath();
     path({ type: 'GeometryCollection', geometries: land.map((f) => f.geometry) });
     ctx.strokeStyle = COLORS.border;
     ctx.lineWidth = 0.5;
     ctx.stroke();
+    for (const c of countries) {
+      const f = landByIso.get(c.iso);
+      if (!f || (c !== hovered && c.iso !== selectedIso)) continue;
+      ctx.beginPath();
+      path(f);
+      ctx.strokeStyle = COLORS.outline;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
 
-    // hand-drawn style flight trails from home to every visited place
+    // hand-drawn style flight trails from home to every visited area
     ctx.save();
     ctx.setLineDash([2.5, 4.5]);
     ctx.lineDashOffset = -dashOffset;
     ctx.lineCap = 'round';
     ctx.strokeStyle = COLORS.trail;
     ctx.lineWidth = 1.1;
-    for (const c of countries) {
-      const to = anchors.get(c);
-      if (geoDistance(HOME, to) < 0.02) continue;
+    for (const to of trails) {
       ctx.beginPath();
       path({ type: 'LineString', coordinates: [HOME, to] });
       ctx.stroke();
     }
     ctx.restore();
 
-    // a teardrop pin on every visited place facing us
-    for (const c of countries) {
-      const at = anchors.get(c);
-      if (!onFront(at)) continue;
-      const [x, y] = projection(at);
+    // a teardrop pin on every visited city facing us
+    for (const { place, x, y } of visiblePins()) {
       const cy = y - PIN_LIFT;
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.bezierCurveTo(x - 3.5, cy + 6, x - PIN_HEAD, cy + 3, x - PIN_HEAD, cy);
       ctx.arc(x, cy, PIN_HEAD, Math.PI, 0);
       ctx.bezierCurveTo(x + PIN_HEAD, cy + 3, x + 3.5, cy + 6, x, y);
-      ctx.fillStyle = c.iso === selectedIso ? COLORS.pinSelected : COLORS.pin;
+      ctx.fillStyle = place.country.iso === selectedIso ? COLORS.pinSelected : COLORS.pin;
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, cy, 1.9, 0, Math.PI * 2);
@@ -152,12 +195,13 @@ export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect 
   }
 
   function hitTest(pt) {
-    for (const c of countries) {
-      const at = anchors.get(c);
-      if (!onFront(at)) continue;
-      const [x, y] = projection(at);
-      if (Math.hypot(x - pt[0], y - PIN_LIFT - pt[1]) <= PIN_HEAD + 4) return { visited: c };
+    let best = null;
+    let bestDistance = PIN_HEAD + 4;
+    for (const pin of visiblePins()) {
+      const d = Math.hypot(pin.x - pt[0], pin.y - PIN_LIFT - pt[1]);
+      if (d <= bestDistance) { best = pin; bestDistance = d; }
     }
+    if (best) return { visited: best.place.country, pin: best };
     const lonLat = projection.invert(pt);
     if (!lonLat || !onFront(lonLat)) return null;
     const f = land.find((g) => geoContains(g, lonLat));
@@ -171,7 +215,11 @@ export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect 
       const c = hit.visited;
       const when = /\d/.test(c.date) ? ` · ${c.date}` : '';
       const note = c.note ? `<em>${c.note}</em>` : '';
-      tip.innerHTML = `<strong>${c.label}</strong>${note}<span>${c.photos.length} photos${when}</span>`;
+      const names = hit.pin ? hit.pin.names : (c.cities || []).map((p) => p.name);
+      const title = hit.pin && c.cities ? names.join(' · ') : c.label;
+      const sub = title === c.label ? names.filter((n) => n !== c.name).join(' · ') : c.label;
+      const where = sub ? `<span>${sub}</span>` : '';
+      tip.innerHTML = `<strong>${title}</strong>${where}${note}<span>${c.photos.length} photos${when}</span>`;
     } else {
       tip.innerHTML = `<strong>${hit.name}</strong><span>not visited yet</span>`;
     }
@@ -259,9 +307,8 @@ export function mountGlobe({ stage, canvas, tip, countEl, zoomButtons, onSelect 
     if (wasDrag || e.type === 'pointercancel') return;
     const hit = hitTest(localPoint(e));
     if (hit && hit.visited) {
-      selectedIso = hit.visited.iso;
-      rotateTo(anchors.get(hit.visited));
-      onSelect(hit.visited.id);
+      onSelect(hit.visited.id, hit.pin && hit.pin.place.name);
+      if (hit.pin) rotateTo(hit.pin.place.at); // after onSelect, which turns to the whole country
     }
   }
   canvas.addEventListener('pointerup', release);

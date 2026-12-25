@@ -9,6 +9,22 @@
       138.5,
       36.2
     ],
+    "cities": [
+      {
+        "name": "Chiba",
+        "at": [
+          140.12,
+          35.61
+        ]
+      },
+      {
+        "name": "Okinawa",
+        "at": [
+          127.8,
+          26.4
+        ]
+      }
+    ],
     "cover": {
       "src": "photos/episodes/japan/japan_01.jpg",
       "w": 960,
@@ -18,47 +34,56 @@
       {
         "src": "photos/episodes/japan/japan_01.jpg",
         "w": 960,
-        "h": 1280
+        "h": 1280,
+        "city": "Okinawa"
       },
       {
         "src": "photos/episodes/japan/japan_02.jpg",
         "w": 1280,
-        "h": 960
+        "h": 960,
+        "city": "Okinawa"
       },
       {
         "src": "photos/episodes/japan/japan_03.jpg",
         "w": 1280,
-        "h": 960
+        "h": 960,
+        "city": "Okinawa"
       },
       {
         "src": "photos/episodes/japan/japan_04.jpg",
         "w": 1477,
-        "h": 1108
+        "h": 1108,
+        "city": "Chiba"
       },
       {
         "src": "photos/episodes/japan/japan_05.jpg",
         "w": 1477,
-        "h": 1108
+        "h": 1108,
+        "city": "Chiba"
       },
       {
         "src": "photos/episodes/japan/japan_06.jpg",
         "w": 1108,
-        "h": 1477
+        "h": 1477,
+        "city": "Chiba"
       },
       {
         "src": "photos/episodes/japan/japan_07.jpg",
         "w": 1108,
-        "h": 1478
+        "h": 1478,
+        "city": "Okinawa"
       },
       {
         "src": "photos/episodes/japan/japan_08.jpg",
         "w": 1108,
-        "h": 1478
+        "h": 1478,
+        "city": "Okinawa"
       },
       {
         "src": "photos/episodes/japan/japan_09.jpg",
         "w": 1280,
-        "h": 960
+        "h": 960,
+        "city": "Chiba"
       },
       {
         "src": "photos/episodes/japan/japan_10.jpg",
@@ -68,7 +93,8 @@
       {
         "src": "photos/episodes/japan/japan_11.jpg",
         "w": 1567,
-        "h": 1045
+        "h": 1045,
+        "city": "Chiba"
       },
       {
         "src": "photos/episodes/japan/japan_12.jpg",
@@ -98,6 +124,22 @@
       2.3,
       46.6
     ],
+    "cities": [
+      {
+        "name": "Paris",
+        "at": [
+          2.35,
+          48.86
+        ]
+      },
+      {
+        "name": "Nice",
+        "at": [
+          7.27,
+          43.7
+        ]
+      }
+    ],
     "cover": {
       "src": "photos/episodes/france/france_08.jpg",
       "w": 1280,
@@ -112,12 +154,14 @@
       {
         "src": "photos/episodes/france/france_02.jpg",
         "w": 960,
-        "h": 1280
+        "h": 1280,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_03.jpg",
         "w": 1280,
-        "h": 960
+        "h": 960,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_04.jpg",
@@ -127,32 +171,38 @@
       {
         "src": "photos/episodes/france/france_05.jpg",
         "w": 960,
-        "h": 1280
+        "h": 1280,
+        "city": "Paris"
       },
       {
         "src": "photos/episodes/france/france_06.jpg",
         "w": 837,
-        "h": 1280
+        "h": 1280,
+        "city": "Paris"
       },
       {
         "src": "photos/episodes/france/france_07.jpg",
         "w": 960,
-        "h": 1280
+        "h": 1280,
+        "city": "Paris"
       },
       {
         "src": "photos/episodes/france/france_08.jpg",
         "w": 1280,
-        "h": 960
+        "h": 960,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_10.jpg",
         "w": 1125,
-        "h": 2000
+        "h": 2000,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_11.jpg",
         "w": 2000,
-        "h": 1125
+        "h": 1125,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_12.jpg",
@@ -162,32 +212,38 @@
       {
         "src": "photos/episodes/france/france_20.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_23.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_24.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_25.jpg",
         "w": 1600,
-        "h": 900
+        "h": 900,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_28.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Nice"
       },
       {
         "src": "photos/episodes/france/france_29.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Nice"
       }
     ]
   },
@@ -201,6 +257,15 @@
     "at": [
       103.82,
       1.35
+    ],
+    "cities": [
+      {
+        "name": "Singapore",
+        "at": [
+          103.82,
+          1.35
+        ]
+      }
     ],
     "cover": {
       "src": "photos/episodes/singapore/singapore_05.jpg",
@@ -259,6 +324,15 @@
     "at": [
       101.7,
       3.6
+    ],
+    "cities": [
+      {
+        "name": "Kuala Lumpur",
+        "at": [
+          101.69,
+          3.14
+        ]
+      }
     ],
     "cover": {
       "src": "photos/episodes/malaysia/malaysia_01.jpg",
@@ -328,6 +402,22 @@
       104,
       35
     ],
+    "cities": [
+      {
+        "name": "Suzhou",
+        "at": [
+          120.58,
+          31.3
+        ]
+      },
+      {
+        "name": "Shanghai",
+        "at": [
+          121.47,
+          31.23
+        ]
+      }
+    ],
     "cover": {
       "src": "photos/episodes/china/china_01.jpg",
       "w": 960,
@@ -337,7 +427,8 @@
       {
         "src": "photos/episodes/china/china_01.jpg",
         "w": 960,
-        "h": 1280
+        "h": 1280,
+        "city": "Suzhou"
       },
       {
         "src": "photos/episodes/china/china_03.jpg",
@@ -347,7 +438,8 @@
       {
         "src": "photos/episodes/china/china_04.jpg",
         "w": 1280,
-        "h": 960
+        "h": 960,
+        "city": "Suzhou"
       }
     ]
   },
@@ -360,6 +452,15 @@
     "at": [
       113.55,
       22.19
+    ],
+    "cities": [
+      {
+        "name": "Macau",
+        "at": [
+          113.55,
+          22.19
+        ]
+      }
     ],
     "cover": {
       "src": "photos/episodes/macau/macau_03.jpg",
@@ -404,6 +505,15 @@
     "at": [
       121.8,
       13
+    ],
+    "cities": [
+      {
+        "name": "Cebu",
+        "at": [
+          123.9,
+          10.3
+        ]
+      }
     ],
     "cover": {
       "src": "photos/episodes/philippines/philippines_01.jpg",
@@ -551,6 +661,15 @@
       12.5,
       42.8
     ],
+    "cities": [
+      {
+        "name": "Ventimiglia",
+        "at": [
+          7.61,
+          43.79
+        ]
+      }
+    ],
     "cover": {
       "src": "photos/episodes/italy/italy_03.jpg",
       "w": 1280,
@@ -630,6 +749,50 @@
       -98.5,
       39.5
     ],
+    "cities": [
+      {
+        "name": "Denver",
+        "at": [
+          -104.99,
+          39.74
+        ]
+      },
+      {
+        "name": "Rocky Mountain NP",
+        "at": [
+          -105.66,
+          40.31
+        ]
+      },
+      {
+        "name": "San Francisco",
+        "at": [
+          -122.42,
+          37.77
+        ]
+      },
+      {
+        "name": "Berkeley",
+        "at": [
+          -122.27,
+          37.87
+        ]
+      },
+      {
+        "name": "Stanford",
+        "at": [
+          -122.17,
+          37.43
+        ]
+      },
+      {
+        "name": "Mountain View",
+        "at": [
+          -122.08,
+          37.42
+        ]
+      }
+    ],
     "cover": {
       "src": "photos/episodes/usa/usa_01.jpg",
       "w": 900,
@@ -639,62 +802,74 @@
       {
         "src": "photos/episodes/usa/usa_01.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "San Francisco"
       },
       {
         "src": "photos/episodes/usa/usa_02.jpg",
         "w": 1108,
-        "h": 1477
+        "h": 1477,
+        "city": "Denver"
       },
       {
         "src": "photos/episodes/usa/usa_03.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Denver"
       },
       {
         "src": "photos/episodes/usa/usa_04.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Stanford"
       },
       {
         "src": "photos/episodes/usa/usa_05.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Stanford"
       },
       {
         "src": "photos/episodes/usa/usa_06.jpg",
         "w": 1108,
-        "h": 1477
+        "h": 1477,
+        "city": "Berkeley"
       },
       {
         "src": "photos/episodes/usa/usa_07.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Mountain View"
       },
       {
         "src": "photos/episodes/usa/usa_08.jpg",
         "w": 1440,
-        "h": 1080
+        "h": 1080,
+        "city": "San Francisco"
       },
       {
         "src": "photos/episodes/usa/usa_09.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "San Francisco"
       },
       {
         "src": "photos/episodes/usa/usa_10.jpg",
         "w": 1600,
-        "h": 900
+        "h": 900,
+        "city": "San Francisco"
       },
       {
         "src": "photos/episodes/usa/usa_11.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "San Francisco"
       },
       {
         "src": "photos/episodes/usa/usa_12.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Rocky Mountain NP"
       }
     ]
   },
@@ -707,6 +882,15 @@
     "at": [
       100.9,
       15.4
+    ],
+    "cities": [
+      {
+        "name": "Bangkok",
+        "at": [
+          100.5,
+          13.75
+        ]
+      }
     ],
     "cover": {
       "src": "photos/episodes/thailand/thailand_01.jpg",
@@ -776,6 +960,22 @@
       127.8,
       36.4
     ],
+    "cities": [
+      {
+        "name": "Seoul",
+        "at": [
+          126.98,
+          37.57
+        ]
+      },
+      {
+        "name": "Busan",
+        "at": [
+          129.08,
+          35.18
+        ]
+      }
+    ],
     "cover": {
       "src": "photos/episodes/korea/korea_01.jpg",
       "w": 900,
@@ -785,47 +985,56 @@
       {
         "src": "photos/episodes/korea/korea_01.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_02.jpg",
         "w": 1600,
-        "h": 900
+        "h": 900,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_03.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_04.jpg",
         "w": 1600,
-        "h": 900
+        "h": 900,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_05.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_06.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_07.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Busan"
       },
       {
         "src": "photos/episodes/korea/korea_08.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Seoul"
       },
       {
         "src": "photos/episodes/korea/korea_09.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Seoul"
       },
       {
         "src": "photos/episodes/korea/korea_10.jpg",
@@ -835,12 +1044,14 @@
       {
         "src": "photos/episodes/korea/korea_11.jpg",
         "w": 1600,
-        "h": 900
+        "h": 900,
+        "city": "Seoul"
       },
       {
         "src": "photos/episodes/korea/korea_12.jpg",
         "w": 900,
-        "h": 1600
+        "h": 1600,
+        "city": "Seoul"
       }
     ]
   }

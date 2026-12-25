@@ -34,16 +34,28 @@
 
 /* ── EPISODES PHOTO GRID ── */
 .ep-photo-grid {
-  columns: 3;
-  column-gap: 16px;
   padding: 6px 4px;
   display: none;
 }
+.ep-columns {
+  columns: 3;
+  column-gap: 16px;
+}
+.ep-city {
+  margin: 26px 0 12px;
+  scroll-margin-top: 90px;
+  font-family: var(--font-hand);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+}
+.ep-city:first-child { margin-top: 6px; }
 .ep-photo-grid.active {
   display: block;
 }
-@media(max-width: 900px) { .ep-photo-grid { columns: 2; } }
-@media(max-width: 500px) { .ep-photo-grid { columns: 1; } }
+@media(max-width: 900px) { .ep-columns { columns: 2; } }
+@media(max-width: 500px) { .ep-columns { columns: 1; } }
 .ep-slot {
   break-inside: avoid;
   margin-bottom: 14px;
@@ -122,9 +134,12 @@
   display: block;
 }
 .ep-cover .ep-overlay { display: none; }
-.ep-cover .wm-label { bottom: 58px; }
+/* keep the watermark on the photo (4:5), however many lines the caption has */
+.ep-cover { container-type: inline-size; }
+.ep-cover .wm-label { bottom: auto; top: calc(125cqw - 24px); }
 .ep-cover-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
@@ -285,7 +300,14 @@
   .globe-badge span { font-size: 26px; }
   .cl3 { width: 200px; }
   .ep-country-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; }
-  .ep-photo-grid { column-gap: 10px; }
+  .ep-columns { column-gap: 10px; }
+}
+.ep-cover-cities {
+  margin: -6px 4px 12px;
+  padding-right: 18px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text2);
 }
 .ep-cover-note {
   margin: -8px 4px 12px;

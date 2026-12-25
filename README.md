@@ -54,14 +54,16 @@ Opens http://localhost:5173 and reloads on save. `npm run build` writes the prod
 {
   "id": "spain", "name": "Spain", "label": "Spain", "date": "2027.03",
   "iso": "724",
+  "cities": [ { "name": "Barcelona", "at": [2.17, 41.39] } ],
   "cover":  { "src": "photos/episodes/spain/spain_01.jpg", "w": 1600, "h": 1200 },
-  "photos": [ { "src": "photos/episodes/spain/spain_01.jpg", "w": 1600, "h": 1200 } ]
+  "photos": [ { "src": "photos/episodes/spain/spain_01.jpg", "w": 1600, "h": 1200, "city": "Barcelona" } ]
 }
 ```
 
 The tab, cover card, photo grid, country count and the globe highlight all update from that one entry.
-`iso` is the ISO 3166 numeric code (Spain 724, Germany 276, UK 826…). For a country too small for the
-world map (like Singapore), also add `"pin": [longitude, latitude]` so it shows as a dot.
+`iso` is the ISO 3166 numeric code (Spain 724, Germany 276, UK 826…). `cities` lists where you
+actually went (`at` is `[longitude, latitude]`): the globe tints and pins only those spots, not the whole
+country. A photo's optional `city` files it under that city in the album; photos without one go last.
 `w` / `h` are the image's pixel size; they let the page reserve space so the grid doesn't jump while loading.
 
 Still listed in About → "12 countries": update the number and flag list in `index.html` by hand.
